@@ -197,9 +197,10 @@ def problems(cues, cfg):
 
 
 def write_srt(cues, path):
+    blocks = ["%d\n%s --> %s\n%s" % (i, stamp(start), stamp(end), text)
+              for i, (start, end, text) in enumerate(cues, 1)]
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        for i, (start, end, text) in enumerate(cues, 1):
-            fh.write("%d\n%s --> %s\n%s\n\n" % (i, stamp(start), stamp(end), text))
+        fh.write("\n\n".join(blocks) + "\n")
 
 
 def main(argv=None):
