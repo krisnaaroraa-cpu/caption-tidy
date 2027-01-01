@@ -1,8 +1,8 @@
 # caption-tidy
 
 Machine-made captions are laid out badly. One cue is a single line 93 characters
-wide, the next is three lines, the one after is held for nine seconds, and one
-flashes for 0.4 s. Every editor fixes that by hand before burning the captions in.
+wide, another is three lines, one is held for nine seconds, and one flashes for
+0.4 s. Every editor fixes that by hand before burning the captions in.
 
 `caption-tidy` does that part on the file, offline, without changing a word.
 
@@ -47,7 +47,7 @@ $ python3 caption_tidy.py examples/messy.srt --check
 00:00:05,000  line is 108 chars (max 42)
 00:00:05,000  9.00s long (max 7.0s)
 00:00:05,000  overlaps the next cue
-00:00:15,000  line is 63 chars (max 42)
+00:00:15,000  3 lines (max 2)
 00:00:15,000  reads at 21.0 chars/sec (max 17) - needs fewer words or a retime
 6 cue(s), 8 problem(s)
 ```
@@ -56,14 +56,15 @@ $ python3 caption_tidy.py examples/messy.srt --check
 
 ```
 $ python3 caption_tidy.py examples/messy.srt -o tidy.srt
-...
-6 cue(s) in, 8 out - 2 wrapped into two cues, 0 long holds split, 1 overlaps cut,
-0 short cues lifted, 1 fast cues given gap time, 1 empty dropped
+still  00:00:05,000  reads at 27.2 chars/sec (max 17) - needs fewer words or a retime
+still  00:00:06,841  reads at 27.2 chars/sec (max 17) - needs fewer words or a retime
+6 cue(s) in, 8 out - 2 wrapped into two cues, 0 long holds split, 1 overlaps cut, 0 short cues lifted, 1 fast cues given gap time, 1 empty dropped
 8 problem(s) before, 5 after -> tidy.srt
 ```
 
-The five that are left are all reading speed: no gap to take time from, and no word
-removed. That is the tool being straight with you rather than shrinking the font.
+Four of the five that are left are reading speed - no gap to take time from, and no
+word removed. The fifth is the 0.4-second cue with nothing after it to grow into.
+That is the tool being straight with you rather than shrinking the font.
 
 A cue before and after:
 
